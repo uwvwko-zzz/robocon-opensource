@@ -1,4 +1,4 @@
-const catalogUpdated = '2026-11-18';
+const catalogUpdated = '2026-11-22';
 
 const catalog = [
 ['2026','南华大学','衡山Π战队 · 串联四足与主赛机器人',[
@@ -46,6 +46,8 @@ const catalog = [
 ['硬件开源','https://oshwhub.com/i-havent-thought-about-it-for-th/project_otiaiqxg']]],
 ['2026','桂林航天工业学院','桂航',[
 ['DM02_control 电机驱动库','https://github.com/heartpain-kong/DM02_control','面向 Robocon 与 RoboMaster 常用电机，包含宇树、DMA、灵足、达妙、大疆的电机驱动库，以及大疆遥控器控制例程。']]],
+['2026','苏州工学院 ','',[
+['苏州工学院 2025赛季足式机器人（二队）项目开源整理','https://github.com/Childhood-zml/ROBOCON2025-8009DOG','本仓库是苏州工学院 ROBOCON 2025 足式机器人二队的软件、控制方案与配套资料归档整理。 2025赛季是我校首次登上 ROBOCON 赛场，具备重要纪念意义。']]],
 ['2027','南华大学','衡山Π战队 · 场地仿真',[
 ['狗赛地图','https://github.com/uwvwko-zzz/27rc-dog-race'],
 ['主赛道地图','https://github.com/jimi4-lei/gazebo_models']]],
