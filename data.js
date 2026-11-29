@@ -1,4 +1,4 @@
-const catalogUpdated = '2026-11-22';
+const catalogUpdated = '2026-11-29';
 
 const catalog = [
 ['2026','南华大学','衡山Π战队 · 串联四足与主赛机器人',[
@@ -53,6 +53,8 @@ const catalog = [
 ['主赛道地图','https://github.com/jimi4-lei/gazebo_models']]],
 ['2027','深圳职业技术大学','Techx 战队',[
 ['ROBOCON 2027 场地仿真','https://github.com/walunt5/r2027_gazebo_model_copy','基于南华大学衡山Π战队的 gazebo_models 修改，优化了碰撞模型。包含 Gazebo Classic 场地、天空块和地基块摆放工具，以及可在场地中运行的麦克纳姆底盘机器人。']]],
+['2027','福建理工大学','福工',[
+['ROBOCON 2027 足式机器人仿真器','https://github.com/Lain-Ego0/ROBOCON-Legged-Map']]],
 ['docs','西华大学','',[
 ['AidLux 论坛开源帖','https://forum.aidlux.com/t/topic/74685']]],
 ['docs','中北大学','epoch 战队 · 上位机感知学习路线',[
