@@ -1,4 +1,4 @@
-const catalogUpdated = '2026-11-29';
+const catalogUpdated = '2026-11-30';
 
 const catalog = [
 ['2026','南华大学','衡山Π战队 · 串联四足与主赛机器人',[
@@ -45,7 +45,8 @@ const catalog = [
 ['2026','广白','',[
 ['硬件开源','https://oshwhub.com/i-havent-thought-about-it-for-th/project_otiaiqxg']]],
 ['2026','桂林航天工业学院','桂航',[
-['DM02_control 电机驱动库','https://github.com/heartpain-kong/DM02_control','面向 Robocon 与 RoboMaster 常用电机，包含宇树、DMA、灵足、达妙、大疆的电机驱动库，以及大疆遥控器控制例程。']]],
+['DM02_control 电机驱动库','https://github.com/heartpain-kong/DM02_control','面向 Robocon 与 RoboMaster 常用电机，包含宇树、DMA、灵足、达妙、大疆的电机驱动库，以及大疆遥控器控制例程。'],
+['2025–2026 主赛 6 轴机械臂运动学解算','https://github.com/heartpain-kong/R2_ARM']]],
 ['2026','苏州工学院 ','',[
 ['苏州工学院 2025赛季足式机器人（二队）项目开源整理','https://github.com/Childhood-zml/ROBOCON2025-8009DOG','本仓库是苏州工学院 ROBOCON 2025 足式机器人二队的软件、控制方案与配套资料归档整理。 2025赛季是我校首次登上 ROBOCON 赛场，具备重要纪念意义。']]],
 ['2027','南华大学','衡山Π战队 · 场地仿真',[
@@ -55,6 +56,10 @@ const catalog = [
 ['ROBOCON 2027 场地仿真','https://github.com/walunt5/r2027_gazebo_model_copy','基于南华大学衡山Π战队的 gazebo_models 修改，优化了碰撞模型。包含 Gazebo Classic 场地、天空块和地基块摆放工具，以及可在场地中运行的麦克纳姆底盘机器人。']]],
 ['2027','福建理工大学','福工',[
 ['ROBOCON 2027 足式机器人仿真器','https://github.com/Lain-Ego0/ROBOCON-Legged-Map']]],
+['2027','桂林航天工业学院','桂航 · 天枢战队',[
+['天枢战队 RM 步兵控制系统','https://github.com/heartpain-kong/TSRobotSystem','STM32H723 舵轮底盘双 MCU 架构（下位机 + 上板）。'],
+['LgDog1 四足 HIMLoco 移植','https://github.com/heartpain-kong/HIMLoco_LGDog','将 HIMLoco（Hybrid Internal Model）移植到自研四足 LgDog1，实现盲跑运动控制。涵盖训练、导出、MuJoCo sim2sim 和实机部署，附 15 cm 台阶盲跑演示。'],
+['LgDog1 四足强化学习工程','https://github.com/heartpain-kong/mjlab_MGDP','使用 mjlab 与 MuJoCo-Warp 并行训练。MGDP 深度感知策略以 32×24 深度图为输入，使用冻结的 CNN/GRU 特征与 PPO。包含 2027 比赛的 10 类课目 × 8 档地形课程，附训练工作台和已发布策略。']]],
 ['docs','西华大学','',[
 ['AidLux 论坛开源帖','https://forum.aidlux.com/t/topic/74685']]],
 ['docs','中北大学','epoch 战队 · 上位机感知学习路线',[
