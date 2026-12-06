@@ -172,6 +172,17 @@ h1, h2, h3, h4, p { margin: 0; }
   font-variant-numeric: tabular-nums;
 }
 .stats span:first-child b { color: var(--cyan); }
+
+.star-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.star-invite .pill { border-color: var(--amber); color: var(--amber); }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
 .overview {
