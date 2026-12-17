@@ -1,114 +1,210 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="个人整理的高校 Robocon 开源目录（非官方），收录 2026、2027 赛季工程与学习文档。">
-  <meta name="theme-color" content="#070910">
-  <title>Robocon 开源 · 个人收集</title>
-  <link rel="stylesheet" href="./style.css?v=8">
-  <script src="./data.js?v=9" defer></script>
-  <script src="./app.js?v=7" defer></script>
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Robocon 开源档案 · 索引</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js"></script>
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <header class="top"><div class="wrap bar">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true">RC</span> Robocon 开源 · 个人收集</a>
-    <nav class="top-links" aria-label="站内导航">
-      <a href="#rules">比赛规则</a>
-      <a href="#directory">资源目录</a>
-      <a href="#contact">补充资源 <span aria-hidden="true">↗</span></a>
-    </nav>
-  </div></header>
-
-  <main class="wrap">
-    <section class="hero">
-      <div class="intro">
-        <p class="eyebrow"><span aria-hidden="true"></span> ROBOCON OPEN SOURCE</p>
-        <h1 class="glitch">机器人<br>开源档案<span>。</span></h1>
-        <p class="lead">本站由个人整理，为非官方资源目录，收录各高校分享的机器人代码、硬件设计、仿真工程和学习文档。</p>
-        <div class="stats" id="stats"></div>
-        <div class="star-invite">
-          <span>如果您觉得有所帮助，欢迎给个 Star。</span>
-          <a class="pill" href="https://github.com/uwvwko-zzz/robocon-opensource">在 GitHub 上点 Star</a>
+  <!-- 报头 -->
+  <header class="masthead">
+    <div class="sheet">
+      <div class="mast-top">
+        <span class="mast-meta">第 26 届 · 2027 赛季</span>
+        <span class="mast-meta">非官方 · 个人整理</span>
+        <span class="mast-meta" id="mast-updated"></span>
+      </div>
+      <div class="mast-main">
+        <a class="mast-title" href="#top">
+          <span class="seal" aria-hidden="true">档</span>
+          <span class="mast-text">
+            <b>Robocon 开源档案</b>
+            <em>INDEX · 索引</em>
+          </span>
+        </a>
+        <nav class="mast-nav" aria-label="站内导航">
+          <a href="#rules"><i>§1</i>规则</a>
+          <a href="#directory"><i>§2</i>索引</a>
+          <a href="#stats"><i>§3</i>统计</a>
+          <a href="#colophon"><i>§4</i>版本</a>
+        </nav>
+        <div class="mast-tools">
+          <button class="mbtn" id="open-cmd" type="button" aria-label="打开检索面板">
+            <span>检索</span><kbd>Ctrl K</kbd>
+          </button>
+          <button class="mbtn sq" id="theme-toggle" type="button" aria-label="切换昼夜" title="切换昼夜">夜</button>
         </div>
       </div>
-      <aside class="overview" aria-labelledby="overview-title">
-        <p class="overview-head" id="overview-title">速览<span>OVERVIEW</span></p>
-        <div id="overview"></div>
-        <a class="overview-row" href="#rules"><i class="dot amber" aria-hidden="true"></i><span>比赛规则</span><span class="meta" id="rule-count"></span><b aria-hidden="true">›</b></a>
+    </div>
+  </header>
+
+  <main id="top" class="sheet">
+
+    <!-- 卷首 -->
+    <section class="frontispiece">
+      <div class="fp-main">
+        <p class="fp-rubric">卷首 · PREFACE</p>
+        <h1 class="fp-title">
+          一份<span class="em">可查</span>的<br>开源索引。
+        </h1>
+        <p class="fp-lede">
+          本站由个人整理，为<strong>非官方</strong>资源目录。收录各高校分享的机器人代码、硬件设计、
+          仿真工程与学习文档，按赛季与学校逐条编目。
+        </p>
+        <div class="fp-actions">
+          <a class="ink-btn" href="#directory">翻阅索引 <span aria-hidden="true">↓</span></a>
+          <button class="ink-btn ghost" id="fp-search" type="button">按关键词检索 <kbd>/</kbd></button>
+          <a class="ink-btn seal-btn" href="https://github.com/uwvwko-zzz/robocon-opensource" target="_blank" rel="noopener">★ Star</a>
+        </div>
+      </div>
+
+      <aside class="fp-side" aria-label="目录摘要">
+        <p class="side-cap">本卷目次</p>
+        <ol class="toc" id="fp-toc"></ol>
+        <div class="side-figs" id="fp-figs"></div>
       </aside>
     </section>
 
-    <section class="rules" id="rules" aria-labelledby="rules-title">
-      <div class="section-head">
-        <h2 id="rules-title"><span class="num">01</span>比赛规则</h2>
-        <p class="updated">2027 赛季 · 第 26 届 ROBOCON · 已收录版本</p>
-      </div>
-      <div class="rules-shelf">
-        <article class="card rule-card">
-          <h3>足式机器人挑战赛</h3>
-          <div class="versions">
-            <a class="pill" href="./docs/2027%E5%B9%B4%E8%B6%B3%E5%BC%8F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8C%91%E6%88%98%E8%B5%9B-V2.0.pdf2027%E5%B9%B4%E8%B6%B3%E5%BC%8F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8C%91%E6%88%98%E8%B5%9B-V2.0.pdf" aria-label="足式机器人挑战赛 V2.0 PDF">V2.0</a>
-            <a class="pill" href="./docs/2027%E5%B9%B4%E8%B6%B3%E5%BC%8F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8C%91%E6%88%98%E8%B5%9B-V1.0.pdf" aria-label="足式机器人挑战赛 V1.0 PDF">V1.0</a>
-          </div>
-        </article>
-        <article class="card rule-card">
-          <h3>主赛道 · 女娲补天</h3>
-          <div class="version-group">
-            <h4>竞技赛</h4>
-            <div class="versions">
-              <a class="pill" href="./docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V3.pdf" aria-label="竞技赛 V3 PDF">V3</a>
-              <a class="pill" href="./docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V2.pdf" aria-label="竞技赛 V2 PDF">V2</a>
-              <a class="pill" href="./docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V1.pdf" aria-label="竞技赛 V1 PDF">V1</a>
-            </div>
-          </div>
-          <div class="version-group">
-            <h4>技能挑战赛</h4>
-            <div class="versions">
-              <a class="pill" href="./docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E6%8A%80%E8%83%BD%E6%8C%91%E6%88%98%E8%B5%9B%E8%A7%84%E5%88%99V2.pdf" aria-label="技能挑战赛 V2 PDF">V2</a>
-              <a class="pill" href="./docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E6%8A%80%E8%83%BD%E6%8C%91%E6%88%98%E8%B5%9B%E8%A7%84%E5%88%99V1.pdf" aria-label="技能挑战赛 V1 PDF">V1</a>
-            </div>
-          </div>
-        </article>
-        <article class="card rule-card">
-          <h3>排球 · 沙排之王</h3>
-          <div class="versions">
-            <a class="pill" href="./docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E6%B2%99%E6%8E%92%E4%B9%8B%E7%8E%8B%E6%AF%94%E8%B5%9B%E8%A7%84%E5%88%99V1%281%29.pdf" aria-label="沙排之王 V1 PDF">V1</a>
-          </div>
-        </article>
-      </div>
+    <!-- §1 规则 -->
+    <section class="sect" id="rules" aria-labelledby="h-rules">
+      <header class="sect-head">
+        <span class="sect-no">§ 1</span>
+        <h2 id="h-rules">比赛规则</h2>
+        <span class="sect-note">2027 赛季 · 第 26 届 ROBOCON · 已收录版本</span>
+      </header>
+      <div class="rules" id="rules-grid"></div>
     </section>
 
-    <section class="directory" id="directory" aria-labelledby="directory-title">
-      <div class="directory-header">
-        <div>
-          <h2 id="directory-title"><span class="num">02</span>资源目录</h2>
-          <p class="updated">资料更新于 <time id="catalog-updated"></time></p>
+    <!-- §2 索引 -->
+    <section class="sect" id="directory" aria-labelledby="h-dir">
+      <header class="sect-head">
+        <span class="sect-no">§ 2</span>
+        <h2 id="h-dir">资源索引</h2>
+        <span class="sect-note">资料更新于 <time id="catalog-updated"></time></span>
+      </header>
+
+      <!-- 检索与视图 -->
+      <div class="finder">
+        <label class="find">
+          <span class="find-ico" aria-hidden="true">⌕</span>
+          <input type="search" id="search" placeholder="检索学校、项目、关键词……（多词以空格分隔，需全部命中）" aria-label="检索" autocomplete="off">
+          <button class="find-clear" id="clear-search" type="button" aria-label="清空" hidden>×</button>
+        </label>
+        <div class="views" role="group" aria-label="版式">
+          <button data-view="cards" class="on" aria-pressed="true">卡片</button>
+          <button data-view="ledger" aria-pressed="false">账册</button>
+          <button data-view="chrono" aria-pressed="false">年表</button>
         </div>
-        <label class="search"><span aria-hidden="true"></span><input type="search" id="search" placeholder="搜索学校、项目或关键词" aria-label="搜索学校、项目或关键词"></label>
       </div>
-      <div class="filters" role="group" aria-label="资源分类">
-        <button data-filter="all" aria-pressed="true">全部<span class="n"></span></button>
-        <button data-filter="2026" aria-pressed="false">2026 工程<span class="n"></span></button>
-        <button data-filter="2027" aria-pressed="false">2027 工程<span class="n"></span></button>
-        <button data-filter="docs" aria-pressed="false">学习文档<span class="n"></span></button>
+
+      <!-- 标签页式筛选 -->
+      <div class="tabs-row">
+        <div class="tabs" id="cat-tabs" role="group" aria-label="赛季分类"></div>
+        <div class="tabs minor" id="plat-tabs" role="group" aria-label="来源平台"></div>
       </div>
-      <p id="status" role="status"></p>
+
+      <!-- 状态行 -->
+      <div class="stateline">
+        <p id="status" role="status"></p>
+        <div class="stateline-r">
+          <label class="fav-toggle">
+            <input type="checkbox" id="fav-only">
+            <span>仅看批注 <b id="fav-count">0</b></span>
+          </label>
+          <label class="sort-sel">
+            <span>排次</span>
+            <select id="sort" aria-label="排次">
+              <option value="default">登录先后</option>
+              <option value="school">校名音序</option>
+              <option value="count">条目多寡</option>
+            </select>
+          </label>
+          <button class="link-btn" id="export-btn" type="button">导出 JSON</button>
+        </div>
+      </div>
+
       <div id="results"></div>
-      <noscript>请启用 JavaScript 以浏览资源目录。</noscript>
+      <noscript>请启用 JavaScript 以翻阅索引。</noscript>
+    </section>
+
+    <!-- §3 统计 -->
+    <section class="sect" id="stats" aria-labelledby="h-stats">
+      <header class="sect-head">
+        <span class="sect-no">§ 3</span>
+        <h2 id="h-stats">数据统计</h2>
+        <span class="sect-note">据本卷条目实时核算</span>
+      </header>
+      <div class="figs" id="figs"></div>
+      <div class="tables-2">
+        <div class="dtable">
+          <p class="dtable-cap">各校条目数 · 前十二</p>
+          <div id="t-schools"></div>
+        </div>
+        <div class="dtable">
+          <p class="dtable-cap">来源平台分布</p>
+          <div id="t-platforms"></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="contact"><div class="wrap footer">
-    <div><strong>补充资源</strong><p>学校按收录时间排序，有遗漏欢迎联系补充。</p></div>
-    <div class="footer-action">
-      <button id="copy" type="button">复制 QQ · 2478920603</button>
-      <span id="copy-status" role="status"></span>
+  <!-- 版本页 -->
+  <footer class="colophon" id="colophon">
+    <div class="sheet">
+      <header class="sect-head">
+        <span class="sect-no">§ 4</span>
+        <h2>版本与补充</h2>
+        <span class="sect-note">COLOPHON</span>
+      </header>
+      <div class="colo-grid">
+        <div>
+          <h3>补充资源</h3>
+          <p>学校按收录时间排序。有遗漏、错讹，欢迎来函订正。</p>
+          <button class="ink-btn ghost" id="copy" type="button">复制 QQ · 2478920603</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <dl class="colo-meta" id="colo-meta"></dl>
+      </div>
+      <p class="colo-foot">Robocon 开源档案 · 个人整理 · 非官方</p>
     </div>
-  </div></footer>
-  <button class="top-btn" id="top-btn" type="button" title="回到顶部" aria-label="回到顶部" hidden>↑</button>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="回到卷首" title="回到卷首">↑</button>
+
+  <!-- 学校卡片抽屉 -->
+  <div class="veil" id="drawer-veil" hidden></div>
+  <aside class="slip" id="drawer" aria-hidden="true" aria-labelledby="slip-title">
+    <header class="slip-head">
+      <p class="slip-no" id="slip-no"></p>
+      <h2 id="slip-title"></h2>
+      <button class="slip-x" id="drawer-close" type="button" aria-label="合上">×</button>
+    </header>
+    <div class="slip-body" id="slip-body"></div>
+  </aside>
+
+  <!-- 检索面板 -->
+  <div class="veil" id="cmd-veil" hidden></div>
+  <div class="finder-panel" id="cmd" role="dialog" aria-modal="true" aria-label="检索面板" hidden>
+    <div class="fp-in">
+      <span aria-hidden="true">⌕</span>
+      <input type="text" id="cmd-input" placeholder="输入关键词，或指令：账册 / 年表 / 昼夜 / 批注 / 导出……" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="fp-list" id="cmd-list" role="listbox"></div>
+    <div class="fp-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 择项</span>
+      <span><kbd>↵</kbd> 展开</span>
+      <span><kbd>ESC</kbd> 掩卷</span>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+  <script src="./switcher.js" defer></script>
 </body>
 </html>

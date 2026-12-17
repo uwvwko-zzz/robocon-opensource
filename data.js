@@ -1,4 +1,4 @@
-const catalogUpdated = '2026-11-30';
+const catalogUpdated = '2026-12-17';
 
 const catalog = [
 ['2026','南华大学','衡山Π战队 · 串联四足与主赛机器人',[
@@ -49,9 +49,10 @@ const catalog = [
 ['2025–2026 主赛 6 轴机械臂运动学解算','https://github.com/heartpain-kong/R2_ARM']]],
 ['2026','苏州工学院 ','',[
 ['苏州工学院 2025赛季足式机器人（二队）项目开源整理','https://github.com/Childhood-zml/ROBOCON2025-8009DOG','本仓库是苏州工学院 ROBOCON 2025 足式机器人二队的软件、控制方案与配套资料归档整理。 2025赛季是我校首次登上 ROBOCON 赛场，具备重要纪念意义。']]],
-['2027','南华大学','衡山Π战队 · 场地仿真',[
+['2027','南华大学','衡山Π战队 · 场地仿真与强化学习',[
 ['狗赛地图','https://github.com/uwvwko-zzz/27rc-dog-race'],
-['主赛道地图','https://github.com/jimi4-lei/gazebo_models']]],
+['主赛道地图','https://github.com/jimi4-lei/gazebo_models'],
+['uw_rl_mjlab','https://github.com/uwvwko-zzz/uw_rl_mjlab','基于 mjlab 的四足强化学习训练工程。']]],
 ['2027','深圳职业技术大学','Techx 战队',[
 ['ROBOCON 2027 场地仿真','https://github.com/walunt5/r2027_gazebo_model_copy','基于南华大学衡山Π战队的 gazebo_models 修改，优化了碰撞模型。包含 Gazebo Classic 场地、天空块和地基块摆放工具，以及可在场地中运行的麦克纳姆底盘机器人。']]],
 ['2027','福建理工大学','福工',[
@@ -68,8 +69,9 @@ const catalog = [
 ['配套 Robocon FSM 框架','https://github.com/Lumivers/robocon-fsm']]],
 ['docs','广州美术学院','广美',[
 ['算法基础篇教学','https://github.com/HGZQ1/Alg_Team_Tutorial']]],
-['docs','福建理工大学','福工 · xfjj',[
-['算法入门','https://www.akatsuki-kaze.com.cn/2026/08/05/doc-for-fresh-man/']]],
+['docs','福建理工大学','福工 · xfjj · Lain Database',[
+['算法入门','https://www.akatsuki-kaze.com.cn/2026/08/05/doc-for-fresh-man/'],
+['机器人运控开发入门知识库','https://lain-database.feishu.cn/wiki/HwyJwB70niKbW7khmwlcbCH2nXb','强烈推荐阅读。']]],
 ['docs','厦门大学','厦大 · 强烈建议观看',[
 ['序章：欢迎来到 RCS 新生思训课！','https://wolumonde.feishu.cn/wiki/Uk7vwi1pxiR7HWkdN43cCkoYnab?_wv=1&from=from_parent_docx'],]]
 ];
