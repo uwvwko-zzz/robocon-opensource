@@ -99,6 +99,8 @@ const RULES = [
     ['技能挑战赛', [['V2', './docs/第二十六届全国大学生机器人大赛女娲补天技能挑战赛规则V2.pdf'], ['V1', './docs/第二十六届全国大学生机器人大赛女娲补天技能挑战赛规则V1.pdf']]],
   ] },
   { title: '排球 · 沙排之王', groups: [['', [['V1', './docs/第二十六届全国大学生机器人大赛ROBOCON沙排之王比赛规则V1(1).pdf']]]] },
+  { title: '智慧农业 · 五谷丰登', groups: [['对抗赛', [['规则', './docs/智慧农业「五谷丰登」机器人对抗赛主题与规则.pdf']]]] },
+  { title: '智慧农业 · 长乐未秧', groups: [['任务赛', [['规则', './docs/智慧农业「长乐未秧」机器人任务赛主题与规则.pdf']]]] },
 ];
 function renderRules() {
   $('#rules-grid').replaceChildren(...RULES.map(r => el('article', { class: 'rule' },
