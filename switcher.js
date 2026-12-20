@@ -1,20 +1,23 @@
 /* ══════════════════════════════════════════════════════════════
    Robocon 开源档案 · 前端版本切换器
-   默认：学术索引版（MiniMax）；可选：原版（GLM）
+   可选：深寻（DeepSeek）/ 学术索引版（MiniMax）/ 原版（GLM）
    ══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
   var HERE = location.pathname.replace(/[^/]*$/, '');
-  var ROOT = HERE.indexOf('/legacy/') !== -1 ? HERE.replace(/legacy\/$/, '') : HERE;
+  var ROOT = /\/(legacy|deepseek)\/$/.test(HERE) ? HERE.replace(/(legacy|deepseek)\/$/, '') : HERE;
 
   var VERSIONS = [
-    { id: 'v3', name: '档案版', author: 'MiniMax', desc: '学术索引 · 默认', url: ROOT + 'index.html' },
-    { id: 'v1', name: '原版',   author: 'GLM',     desc: '深色科技风',   url: ROOT + 'legacy/index-glm.html' },
+    { id: 'v4', name: '深寻',   author: 'DeepSeek', desc: '深海观测 · 旗舰交互', url: ROOT + 'deepseek/index.html' },
+    { id: 'v3', name: '档案版', author: 'MiniMax',  desc: '学术索引',           url: ROOT + 'index.html' },
+    { id: 'v1', name: '原版',   author: 'GLM',      desc: '深色科技风',         url: ROOT + 'legacy/index-glm.html' },
   ];
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  var current = file === 'index-glm.html' ? VERSIONS[1] : VERSIONS[0];
+  var path = location.pathname.toLowerCase();
+  var current = /\/deepseek\//.test(path) ? VERSIONS[0]
+    : file === 'index-glm.html' ? VERSIONS[2] : VERSIONS[1];
 
   var css = [
     '.fs-switch{position:fixed;left:16px;bottom:16px;z-index:120;font:13px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;}',
@@ -26,7 +29,7 @@
     '.fs-toggle .fs-model{opacity:.62;font:500 10.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.06em;}',
     '.fs-toggle .fs-caret{opacity:.5;font-size:10px;transition:transform .25s;}',
     '.fs-switch.open .fs-caret{transform:rotate(180deg);}',
-    '.fs-panel{position:absolute;left:0;bottom:42px;width:230px;padding:6px;border:1px solid rgba(128,128,128,.45);border-radius:12px;background:rgba(140,140,140,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transform-origin:0 100%;transition:opacity .22s,transform .28s cubic-bezier(.16,1,.3,1),visibility .22s;}',
+    '.fs-panel{position:absolute;left:0;bottom:42px;width:252px;padding:6px;border:1px solid rgba(128,128,128,.45);border-radius:12px;background:rgba(140,140,140,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transform-origin:0 100%;transition:opacity .22s,transform .28s cubic-bezier(.16,1,.3,1),visibility .22s;}',
     '.fs-switch.open .fs-panel{opacity:1;visibility:visible;transform:none;}',
     '.fs-cap{padding:7px 10px 8px;font:600 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;opacity:.55;text-transform:uppercase;}',
     '.fs-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:inherit;text-decoration:none;transition:background .18s;}',
@@ -39,7 +42,7 @@
     '.fs-info span{display:block;font-size:11px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
     '.fs-who{flex:none;padding:2px 6px;border:1px solid rgba(128,128,128,.5);border-radius:4px;font:500 9.5px/1.4 ui-monospace,Consolas,monospace;opacity:.75;}',
     '.fs-tick{flex:none;color:#b23a2e;font-size:13px;}',
-    '@media(max-width:520px){.fs-switch{left:12px;bottom:12px;}.fs-panel{width:216px;}}'
+    '@media(max-width:520px){.fs-switch{left:12px;bottom:12px;}.fs-panel{width:236px;}}'
   ].join('');
   var st = document.createElement('style');
   st.textContent = css;
