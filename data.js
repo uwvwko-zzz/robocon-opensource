@@ -1,4 +1,4 @@
-const catalogUpdated = '2026-12-17';
+const catalogUpdated = '2026-12-26';
 
 const catalog = [
 ['2026','南华大学','衡山Π战队 · 串联四足与主赛机器人',[
@@ -73,5 +73,7 @@ const catalog = [
 ['算法入门','https://www.akatsuki-kaze.com.cn/2026/08/05/doc-for-fresh-man/'],
 ['机器人运控开发入门知识库','https://lain-database.feishu.cn/wiki/HwyJwB70niKbW7khmwlcbCH2nXb','强烈推荐阅读。']]],
 ['docs','厦门大学','厦大 · 强烈建议观看',[
-['序章：欢迎来到 RCS 新生思训课！','https://wolumonde.feishu.cn/wiki/Uk7vwi1pxiR7HWkdN43cCkoYnab?_wv=1&from=from_parent_docx'],]]
+['序章：欢迎来到 RCS 新生思训课！','https://wolumonde.feishu.cn/wiki/Uk7vwi1pxiR7HWkdN43cCkoYnab?_wv=1&from=from_parent_docx'],]],
+['docs','南昌大学','机器人队 NCURoboteam · 历届赛场图鉴与规则整理',[
+['历届规则与场地模型（Robocon02-27）','https://github.com/Sonder4/Robocon02-27','南昌大学机器人队（NCURoboteam）整理。收录 2002–2027 共 26 届比赛规则、场地与道具图纸、26 页 A3 矢量场地图册、同比例 26 届 Blender 场地合辑（可逐届切换浏览）以及 MuJoCo MJCF 模型。']]]
 ];
