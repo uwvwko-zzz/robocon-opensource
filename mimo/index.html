@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="个人整理的高校 Robocon 开源目录（非官方），收录 2026、2027 赛季工程与学习文档。">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>墨枢 · Robocon 开源集</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="../data.js"></script>
+</head>
+<body>
+  <canvas class="ink-canvas" id="inkCanvas" aria-hidden="true"></canvas>
+  <div class="fiber" aria-hidden="true"></div>
+  <div class="brush-progress" id="brushProgress" aria-hidden="true"><i></i></div>
+
+  <!-- 顶栏 -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">
+      <span class="seal seal-brand" aria-hidden="true">墨</span>
+      <span class="brand-txt">墨枢<small>MO INK · ROBOCON 开源集</small></span>
+    </a>
+    <nav class="nav-links" aria-label="导航">
+      <a href="#rules">规 则</a>
+      <a href="#catalog">谱 目</a>
+      <a href="#tally">帐 目</a>
+      <a href="#colophon">跋 语</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="ink-btn sm" id="cmdOpen" type="button">检索 <kbd>/</kbd></button>
+      <button class="ink-btn sm round" id="nightBtn" type="button" aria-label="切换昼夜" title="切换昼夜">☾</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏 -->
+    <section class="hero">
+      <div class="hero-left">
+        <p class="eyebrow"><span class="seal-dot" aria-hidden="true"></span>非官方 · 个人辑录 · 第二十六届全国大学生机器人大赛</p>
+        <h1 class="hero-title">
+          <span class="ht-a">拾遗</span>
+          <span class="ht-b">开源<em>谱</em></span>
+          <svg class="brush-underline" viewBox="0 0 520 26" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 18 C 90 6, 170 22, 250 12 S 430 6, 512 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" class="brush-path"/>
+          </svg>
+        </h1>
+        <p class="hero-lede">
+          一册非官方的开源谱目，收录各高校机器人代码、硬件、仿真与讲义。
+          逐条编目，钤印为记，检索随取。
+        </p>
+        <div class="hero-actions">
+          <a class="ink-btn primary" href="#catalog">翻 阅 谱 目 <span aria-hidden="true">↓</span></a>
+          <button class="ink-btn" id="randomBtn" type="button">随 手 一 翻</button>
+          <a class="ink-btn ghost" href="https://github.com/uwvwko-zzz/robocon-opensource" target="_blank" rel="noopener">GitHub ★</a>
+        </div>
+        <dl class="hero-facts" id="heroFacts"></dl>
+      </div>
+
+      <aside class="hero-right">
+        <figure class="ink-frame">
+          <div class="ink-frame-head mono">
+            <span>INKING · LIVE</span>
+            <span class="live"><i></i>笔意</span>
+          </div>
+          <div class="ink-stage">
+            <div class="ink-poem" aria-hidden="true">开源若水<br>润物无声</div>
+            <div class="ink-hint mono" id="inkHint">移动指针 · 洇墨</div>
+          </div>
+          <figcaption class="ink-frame-foot mono"><span id="inkStats">DROP 0</span><span>宣纸 · 松烟墨</span></figcaption>
+        </figure>
+        <div class="hero-stamps" id="heroStamps" aria-hidden="true"></div>
+      </aside>
+    </section>
+
+    <!-- 金线跑马 -->
+    <div class="gold-band" aria-hidden="true"><div class="gold-track" id="goldTrack"></div></div>
+
+    <!-- 01 规则 -->
+    <section class="zone" id="rules">
+      <header class="zone-head">
+        <div class="zone-title">
+          <span class="seal seal-no">壹</span>
+          <h2>比赛规则</h2>
+          <em class="mono">RULEBOOK</em>
+        </div>
+        <p class="zone-note mono">共 <b id="ruleCount">0</b> 份 · 点开钤印处展开</p>
+      </header>
+      <div class="rule-scroll" id="ruleScroll"></div>
+    </section>
+
+    <!-- 02 谱目 -->
+    <section class="zone" id="catalog">
+      <header class="zone-head">
+        <div class="zone-title">
+          <span class="seal seal-no">贰</span>
+          <h2>开源谱目</h2>
+          <em class="mono">CATALOG</em>
+        </div>
+        <p class="zone-note mono">辑于 <time id="updatedAt">—</time></p>
+      </header>
+
+      <div class="desk">
+        <div class="desk-row">
+          <label class="ink-search">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="search" id="search" placeholder="检索学校、项目、词（空格分隔多词）…" aria-label="检索" autocomplete="off">
+            <button class="clear" id="clearSearch" type="button" aria-label="清空" hidden>×</button>
+          </label>
+          <div class="seal-switch" role="group" aria-label="视图">
+            <button type="button" data-view="card" class="on" aria-pressed="true">笺</button>
+            <button type="button" data-view="ledger" aria-pressed="false">账</button>
+          </div>
+        </div>
+
+        <div class="desk-row sub">
+          <div class="fgroup"><span class="flabel mono">纪年</span><div class="chips" id="catChips"></div></div>
+          <div class="fgroup"><span class="flabel mono">出处</span><div class="chips" id="platChips"></div></div>
+        </div>
+
+        <div class="desk-row status">
+          <p id="status" role="status"></p>
+          <div class="status-tools">
+            <button class="chip-fav" id="favBtn" type="button" aria-pressed="false">印 · 收藏 <b id="favCount">0</b></button>
+            <label class="sort-wrap"><span class="mono">序</span>
+              <select id="sort" aria-label="排序"><option value="default">收录</option><option value="count">多寡</option><option value="school">校名</option></select>
+            </label>
+            <button class="ink-link" id="exportBtn" type="button">导出 JSON ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results" class="results card-view"></div>
+      <div class="blank" id="blank" hidden>
+        <span class="seal seal-blank">空</span>
+        <h3>此页无载</h3>
+        <p>或换关键词，或重置筛选。</p>
+        <button class="ink-btn primary" id="resetBtn" type="button">重 置</button>
+      </div>
+      <noscript>请启用 JavaScript。</noscript>
+    </section>
+
+    <!-- 03 帐目 -->
+    <section class="zone" id="tally">
+      <header class="zone-head">
+        <div class="zone-title">
+          <span class="seal seal-no">叁</span>
+          <h2>帐 目</h2>
+          <em class="mono">TALLY</em>
+        </div>
+        <p class="zone-note mono">实时核算</p>
+      </header>
+      <div class="tally-grid">
+        <div class="tally-panel">
+          <div class="panel-cap mono">各校辑录 · 前十二</div>
+          <div class="tally-bars" id="tallyBars"></div>
+        </div>
+        <div class="tally-panel">
+          <div class="panel-cap mono">出处分布</div>
+          <div class="ring-wrap">
+            <div class="ring" id="ring"><div class="ring-core"><b id="ringTotal">0</b><span class="mono">条</span></div></div>
+          </div>
+          <ul class="ring-legend" id="ringLegend"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 跋语 -->
+    <section class="zone" id="colophon">
+      <header class="zone-head">
+        <div class="zone-title">
+          <span class="seal seal-no">肆</span>
+          <h2>跋 语</h2>
+          <em class="mono">COLOPHON</em>
+        </div>
+      </header>
+      <div class="colo">
+        <div class="colo-main">
+          <p class="colo-quote">“集腋成裘，汇涓成渊。”</p>
+          <p class="colo-text">本册为个人整理的非官方目录，学校按收录时间排序。若有错讹遗漏，或愿补充新的开源工程，欢迎来讯。</p>
+          <div class="colo-actions">
+            <button class="ink-btn primary" id="copyQq" type="button">复制 QQ · 2478920603</button>
+            <a class="ink-btn" href="https://github.com/uwvwko-zzz/robocon-opensource" target="_blank" rel="noopener">仓库 ↗</a>
+          </div>
+        </div>
+        <dl class="colo-meta" id="coloMeta"></dl>
+      </div>
+      <footer class="colo-foot mono">墨枢 · MO INK · ROBOCON 开源集 · 非官方 · 个人辑录</footer>
+    </section>
+  </main>
+
+  <!-- 抽屉 -->
+  <div class="veil" id="veil" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle">
+    <div class="drawer-top">
+      <span class="mono" id="dTag">谱目 · 明细</span>
+      <button class="ink-btn sm" id="dClose" type="button">合 卷 ×</button>
+    </div>
+    <div class="drawer-head">
+      <h2 id="dTitle"></h2>
+      <p id="dSub"></p>
+    </div>
+    <div class="drawer-body" id="dBody"></div>
+  </aside>
+
+  <!-- 检索面板 -->
+  <div class="veil" id="cmdVeil" hidden></div>
+  <div class="cmd-panel" id="cmdPanel" role="dialog" aria-modal="true" aria-label="检索面板" hidden>
+    <div class="cmd-in">
+      <span class="seal seal-dot2" aria-hidden="true"></span>
+      <input id="cmdInput" type="text" placeholder="检索资源，或键入指令：规则、谱目、帐目、昼夜、收藏、导出…" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="cmd-list" id="cmdList" role="listbox"></div>
+    <div class="cmd-foot mono"><span>↑↓ 择项</span><span>↵ 展卷</span><span>ESC 合卷</span></div>
+  </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

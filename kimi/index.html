@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="个人整理的高校 Robocon 开源目录（非官方），收录 2026、2027 赛季工程与学习文档。">
+  <meta name="theme-color" content="#f2efe6">
+  <title>机械图鉴 · ROBOCON OPEN SOURCE INDEX</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="../data.js"></script>
+</head>
+<body>
+  <div class="cursor-cross" id="cursorCross" aria-hidden="true"></div>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <!-- ═══ 顶栏 ═══ -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-sq" aria-hidden="true">机</span>
+      <span class="brand-txt">机械图鉴 <em>MACHINE INDEX</em></span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a href="#rules"><sup>01</sup>规则</a>
+      <a href="#directory"><sup>02</sup>目录</a>
+      <a href="#matrix"><sup>03</sup>分布</a>
+      <a href="#colophon"><sup>04</sup>关于</a>
+    </nav>
+    <div class="top-tools">
+      <button class="hard-btn small" id="randomTop" type="button" title="随机抽一个项目">随机 ↯</button>
+      <button class="hard-btn small sq" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
+        <span class="th-paper">◐</span><span class="th-ink">◑</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tags">
+          <span class="tag-box solid">非官方 · 个人整理</span>
+          <span class="tag-box">第 26 届 ROBOCON</span>
+          <span class="tag-box mono" id="heroUpdatedTag">UPDATED —</span>
+        </div>
+        <h1 class="mega-title">
+          <span class="line">开源<em class="outline">图鉴</em></span>
+          <span class="line sub">ROBOCON <span class="accent-txt">OS</span></span>
+        </h1>
+        <p class="hero-lede">
+          把散落在各校的开源工程收拢到同一张工作台上：代码、硬件、仿真、学习文档，逐条编目，开箱即查。
+        </p>
+        <div class="hero-cta">
+          <a class="hard-btn big primary" href="#directory">翻阅目录 <span aria-hidden="true">↓</span></a>
+          <button class="hard-btn big" id="heroRandom" type="button">随机探索 ↯</button>
+          <a class="hard-btn big ghost" href="https://github.com/uwvwko-zzz/robocon-opensource" target="_blank" rel="noopener">GitHub ★</a>
+        </div>
+      </div>
+
+      <div class="hero-rig">
+        <div class="rig-frame">
+          <div class="rig-head">
+            <span class="mono">K-ARM // IK TRACKER</span>
+            <span class="rig-live"><i></i>TRACKING</span>
+          </div>
+          <div class="rig-canvas-wrap">
+            <canvas id="armCanvas" aria-label="跟随鼠标运动的机械臂示意"></canvas>
+            <div class="rig-coords mono" id="rigCoords">X 0 · Y 0 · θ 0°</div>
+            <div class="rig-tip mono" id="rigTip">移动鼠标驱动机械臂</div>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+    </section>
+
+    <!-- ═══ 跑马灯 ═══ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ═══ 01 比赛规则 ═══ -->
+    <section class="sec shell" id="rules">
+      <header class="sec-bar">
+        <h2><span class="sec-idx">01</span>比赛规则 <em>RULEBOOK</em></h2>
+        <span class="sec-meta mono">PDF · 点击在线预览或直接下载</span>
+      </header>
+      <div class="rule-list" id="ruleList"></div>
+    </section>
+
+    <!-- ═══ 02 资源目录 ═══ -->
+    <section class="sec shell" id="directory">
+      <header class="sec-bar">
+        <h2><span class="sec-idx">02</span>资源目录 <em>DIRECTORY</em></h2>
+        <span class="sec-meta mono">数据更新 <time id="catalogUpdated">—</time></span>
+      </header>
+
+      <div class="control-deck" id="controlDeck">
+        <div class="search-row">
+          <label class="search-hard">
+            <span class="s-prefix mono">SEARCH_</span>
+            <input type="search" id="search" placeholder="输入学校、项目、关键词（空格分隔多词）…" aria-label="搜索资源" autocomplete="off">
+            <button class="s-clear" id="clearSearch" type="button" aria-label="清空搜索" hidden>×</button>
+            <kbd>/</kbd>
+          </label>
+          <div class="view-switch" role="group" aria-label="视图切换">
+            <button type="button" data-view="grid" class="on" aria-pressed="true">▦ 图鉴</button>
+            <button type="button" data-view="table" aria-pressed="false">☰ 表格</button>
+          </div>
+        </div>
+
+        <div class="filter-rows">
+          <div class="f-row">
+            <span class="f-label mono">SEASON</span>
+            <div class="chip-group" id="catChips"></div>
+          </div>
+          <div class="f-row">
+            <span class="f-label mono">SOURCE</span>
+            <div class="chip-group wrap" id="platChips"></div>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <p class="status-text" id="status" role="status"></p>
+          <div class="status-tools">
+            <button class="chip-fav" id="favOnlyBtn" type="button" aria-pressed="false">★ 收藏 <b id="favCount">0</b></button>
+            <label class="sort-lbl">
+              <span class="mono">SORT</span>
+              <select id="sort" aria-label="排序方式">
+                <option value="default">收录顺序</option>
+                <option value="count">条目数量</option>
+                <option value="school">学校拼音</option>
+              </select>
+            </label>
+            <button class="link-hard" id="exportBtn" type="button">导出 JSON ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results" class="results grid-mode"></div>
+      <div class="empty-box" id="emptyBox" hidden>
+        <p class="empty-code mono">404_NOT_FOUND</p>
+        <h3>没有找到匹配的开源条目</h3>
+        <p>试试减少关键词，或重置全部筛选条件。</p>
+        <button class="hard-btn primary" id="resetBtn" type="button">重置筛选</button>
+      </div>
+      <noscript><p>请启用 JavaScript 以浏览目录。</p></noscript>
+    </section>
+
+    <!-- ═══ 03 数据分布 ═══ -->
+    <section class="sec shell" id="matrix">
+      <header class="sec-bar">
+        <h2><span class="sec-idx">03</span>编目分布 <em>DISTRIBUTION</em></h2>
+        <span class="sec-meta mono">实时统计</span>
+      </header>
+      <div class="dist-wrap">
+        <div class="dist-panel">
+          <div class="panel-cap mono">BY SCHOOL · 各校条目数 TOP 12</div>
+          <div class="dist-bars" id="distBars"></div>
+        </div>
+        <div class="dist-panel">
+          <div class="panel-cap mono">BY PLATFORM · 来源平台</div>
+          <div class="plat-stack" id="platStack" aria-hidden="true"></div>
+          <div class="plat-rows" id="platRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 04 关于 ═══ -->
+    <section class="sec shell" id="colophon">
+      <header class="sec-bar">
+        <h2><span class="sec-idx">04</span>补充与说明 <em>COLOPHON</em></h2>
+      </header>
+      <div class="colo-grid">
+        <div class="colo-block">
+          <p class="colo-big">有遗漏？来补充。</p>
+          <p class="colo-p">本站为个人整理的非官方资源目录，学校按收录时间排序。欢迎反馈错误、补充仓库或新增学校资料。</p>
+          <div class="colo-btns">
+            <button class="hard-btn primary" id="copyQq" type="button">复制 QQ · 2478920603</button>
+            <a class="hard-btn" href="https://github.com/uwvwko-zzz/robocon-opensource" target="_blank" rel="noopener">仓库主页 ↗</a>
+          </div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-row"><span>版本</span><b>V5 · 机械图鉴 / Kimi</b></div>
+          <div class="spec-row"><span>数据更新</span><b id="aboutUpdated">—</b></div>
+          <div class="spec-row"><span>收录规模</span><b id="aboutScale">—</b></div>
+          <div class="spec-row"><span>技术栈</span><b>HTML + CSS + Vanilla JS</b></div>
+        </div>
+      </div>
+      <footer class="foot mono">MACHINE INDEX · UNOFFICIAL ROBOLIST · MADE FOR OPEN SOURCE</footer>
+    </section>
+  </main>
+
+  <!-- ═══ 学校详情抽屉 ═══ -->
+  <div class="mask" id="drawerMask" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-top">
+      <span class="mono" id="drawerTag">DETAIL</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭详情">✕ 关闭</button>
+    </div>
+    <div class="drawer-head">
+      <h2 id="drawerTitle"></h2>
+      <p id="drawerSub"></p>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+  </aside>
+
+  <!-- ═══ PDF 预览弹窗 ═══ -->
+  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-label="规则 PDF 预览" hidden>
+    <div class="pdf-bar">
+      <strong id="pdfTitle">规则预览</strong>
+      <div class="pdf-tools">
+        <a class="hard-btn small primary" id="pdfDownload" href="#" target="_blank" rel="noopener">下载 / 新窗口 ↗</a>
+        <button class="hard-btn small" id="pdfClose" type="button">关闭 ✕</button>
+      </div>
+    </div>
+    <iframe id="pdfFrame" title="PDF 预览" src="about:blank"></iframe>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+
+  <script src="./app.js"></script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

@@ -4,125 +4,189 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="个人整理的高校 Robocon 开源目录（非官方），收录 2026、2027 赛季工程与学习文档。">
-  <meta name="theme-color" content="#070910">
-  <title>Robocon 开源 · 个人收集</title>
+  <meta name="theme-color" content="#07070a">
+  <title>SIGNAL · Robocon 开源信号站</title>
   <link rel="stylesheet" href="./style-glm.css">
-  <script src="../data.js" defer></script>
-  <script src="./app-glm.js" defer></script>
-  <script src="../switcher.js" defer></script>
+  <script src="../data.js"></script>
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="lens" id="lens" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+  <canvas class="trace" id="trace" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
-  <header class="top"><div class="wrap bar">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true">RC</span> Robocon 开源 · 个人收集</a>
-    <nav class="top-links" aria-label="站内导航">
-      <a href="#rules">比赛规则</a>
-      <a href="#directory">资源目录</a>
-      <a href="#contact">补充资源 <span aria-hidden="true">↗</span></a>
+  <!-- ══ 光学台顶栏 ══ -->
+  <header class="bench" id="bench">
+    <a class="sig" href="#top">
+      <span class="sig-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sig-txt">SIGNAL<em>信号站</em></span>
+    </a>
+    <nav class="bench-nav" aria-label="导航">
+      <a href="#rules">规则谱</a>
+      <a href="#station">信号源</a>
+      <a href="#scope">示波器</a>
+      <a href="#channel">信道</a>
     </nav>
-  </div></header>
+    <div class="bench-tools">
+      <button class="tool" id="openCmd" type="button" title="命令面板"><span>⌕</span><kbd>/</kbd></button>
+      <button class="tool sq" id="lumBtn" type="button" title="切换亮度" aria-label="切换亮度">◐</button>
+    </div>
+  </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="intro">
-        <p class="eyebrow"><span aria-hidden="true"></span> ROBOCON OPEN SOURCE</p>
-        <h1 class="glitch">机器人<br>开源档案<span>。</span></h1>
-        <p class="lead">本站由个人整理，为非官方资源目录，收录各高校分享的机器人代码、硬件设计、仿真工程和学习文档。</p>
-        <div class="stats" id="stats"></div>
-        <div class="star-invite">
-          <span>如果您觉得有所帮助，欢迎给个 Star。</span>
-          <a class="pill" href="https://github.com/uwvwko-zzz/robocon-opensource">在 GitHub 上点 Star</a>
+  <main id="top">
+    <!-- ══ 首屏 ══ -->
+    <section class="aperture">
+      <div class="aperture-copy">
+        <p class="eyebrow"><i></i>CHANNEL OPEN · 第 26 届 ROBOCON · 非官方整理</p>
+        <h1 class="h1">
+          <span class="row">捕捉每一道</span>
+          <span class="row lit">开源信号<span class="caret">_</span></span>
+        </h1>
+        <p class="lede">
+          各高校的机器人代码、硬件、仿真与讲义，在此汇聚成可检索的信号谱。调频、锁定、收藏、导出——一台仪器搞定。
+        </p>
+        <div class="actions">
+          <a class="btn lit" href="#station">开始调谐 <i>↓</i></a>
+          <button class="btn" id="randomBtn" type="button">随机捕捉 <i>↯</i></button>
+          <a class="btn quiet" href="https://github.com/uwvwko-zzz/robocon-opensource" target="_blank" rel="noopener">GitHub ★</a>
         </div>
+        <dl class="readout mono" id="readout"></dl>
       </div>
-      <aside class="overview" aria-labelledby="overview-title">
-        <p class="overview-head" id="overview-title">速览<span>OVERVIEW</span></p>
-        <div id="overview"></div>
-        <a class="overview-row" href="#rules"><i class="dot amber" aria-hidden="true"></i><span>比赛规则</span><span class="meta" id="rule-count"></span><b aria-hidden="true">›</b></a>
-      </aside>
-    </section>
 
-    <section class="rules" id="rules" aria-labelledby="rules-title">
-      <div class="section-head">
-        <h2 id="rules-title"><span class="num">01</span>比赛规则</h2>
-        <p class="updated">2027 赛季 · 智慧农业专项 · 第 26 届 ROBOCON · 已收录版本</p>
-      </div>
-      <div class="rules-shelf">
-        <article class="card rule-card">
-          <h3>足式机器人挑战赛</h3>
-          <div class="versions">
-            <a class="pill" href="../docs/2027%E5%B9%B4%E8%B6%B3%E5%BC%8F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8C%91%E6%88%98%E8%B5%9B-V2.0.pdf" aria-label="足式机器人挑战赛 V2.0 PDF">V2.0</a>
-            <a class="pill" href="../docs/2027%E5%B9%B4%E8%B6%B3%E5%BC%8F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8C%91%E6%88%98%E8%B5%9B-V1.0.pdf" aria-label="足式机器人挑战赛 V1.0 PDF">V1.0</a>
-          </div>
-        </article>
-        <article class="card rule-card">
-          <h3>主赛道 · 女娲补天</h3>
-          <div class="version-group">
-            <h4>竞技赛</h4>
-            <div class="versions">
-              <a class="pill" href="../docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V4.pdf" aria-label="竞技赛 V4 PDF">V4</a>
-              <a class="pill" href="../docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V3.pdf" aria-label="竞技赛 V3 PDF">V3</a>
-              <a class="pill" href="../docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V2.pdf" aria-label="竞技赛 V2 PDF">V2</a>
-              <a class="pill" href="../docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V1.pdf" aria-label="竞技赛 V1 PDF">V1</a>
-            </div>
-          </div>
-          <div class="version-group">
-            <h4>技能挑战赛</h4>
-            <div class="versions">
-              <a class="pill" href="../docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E6%8A%80%E8%83%BD%E6%8C%91%E6%88%98%E8%B5%9B%E8%A7%84%E5%88%99V2.pdf" aria-label="技能挑战赛 V2 PDF">V2</a>
-              <a class="pill" href="../docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E6%8A%80%E8%83%BD%E6%8C%91%E6%88%98%E8%B5%9B%E8%A7%84%E5%88%99V1.pdf" aria-label="技能挑战赛 V1 PDF">V1</a>
-            </div>
-          </div>
-        </article>
-        <article class="card rule-card">
-          <h3>排球 · 沙排之王</h3>
-          <div class="versions">
-            <a class="pill" href="../docs/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E6%B2%99%E6%8E%92%E4%B9%8B%E7%8E%8B%E6%AF%94%E8%B5%9B%E8%A7%84%E5%88%99V1%281%29.pdf" aria-label="沙排之王 V1 PDF">V1</a>
-          </div>
-        </article>
-        <article class="card rule-card">
-          <h3>智慧农业 · 五谷丰登</h3>
-          <div class="versions">
-            <a class="pill" href="../docs/%E6%99%BA%E6%85%A7%E5%86%9C%E4%B8%9A_u201C%E4%BA%94%E8%B0%B7%E4%B8%B0%E7%99%BB_u201D%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AF%B9%E6%8A%97%E8%B5%9B%E4%B8%BB%E9%A2%98%E4%B8%8E%E8%A7%84%E5%88%99.pdf" aria-label="智慧农业「五谷丰登」机器人对抗赛主题与规则 PDF">规则</a>
-          </div>
-        </article>
-        <article class="card rule-card">
-          <h3>智慧农业 · 长乐未秧</h3>
-          <div class="versions">
-            <a class="pill" href="../docs/%E6%99%BA%E6%85%A7%E5%86%9C%E4%B8%9A_u201C%E9%95%BF%E4%B9%90%E6%9C%AA%E7%A7%A7_u201D%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BB%BB%E5%8A%A1%E8%B5%9B%E4%B8%BB%E9%A2%98%E4%B8%8E%E8%A7%84%E5%88%99.pdf" aria-label="智慧农业「长乐未秧」机器人任务赛主题与规则 PDF">规则</a>
-          </div>
-        </article>
+      <div class="aperture-scope">
+        <div class="scope-frame">
+          <div class="scope-head mono"><span>OSC-01 // SPECTRUM</span><span class="on"><i></i>ACQUIRING</span></div>
+          <canvas id="spectrum" aria-label="音频频谱样式的信号可视化"></canvas>
+          <div class="scope-foot mono"><span id="scopeLabel">CH1 · 49 SIGNALS</span><span>SWEEP 20ms</span></div>
+        </div>
+        <div class="tuner" aria-label="调谐器">
+          <div class="tuner-rail" id="tunerRail"></div>
+          <div class="tuner-cursor" id="tunerCursor"></div>
+          <div class="tuner-read mono"><span id="tunerName">—</span><span id="tunerVal">—</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="directory" id="directory" aria-labelledby="directory-title">
-      <div class="directory-header">
-        <div>
-          <h2 id="directory-title"><span class="num">02</span>资源目录</h2>
-          <p class="updated">资料更新于 <time id="catalog-updated"></time></p>
+    <div class="rail" aria-hidden="true"><div class="rail-in" id="railIn"></div></div>
+
+    <!-- ══ 01 规则谱 ══ -->
+    <section class="zone" id="rules">
+      <header class="zone-head">
+        <span class="zone-no mono">01</span>
+        <h2>规则谱</h2>
+        <span class="zone-meta mono">RULEBOOK · PDF ×<b id="ruleCount">0</b></span>
+      </header>
+      <div class="bands" id="bands"></div>
+    </section>
+
+    <!-- ══ 02 信号源 ══ -->
+    <section class="zone" id="station">
+      <header class="zone-head">
+        <span class="zone-no mono">02</span>
+        <h2>信号源</h2>
+        <span class="zone-meta mono">UPDATED <time id="updatedAt">—</time></span>
+      </header>
+
+      <div class="console">
+        <div class="console-row">
+          <label class="dial">
+            <span class="dial-k mono">FREQ</span>
+            <input type="search" id="search" placeholder="输入学校 / 项目 / 关键词（空格分隔多词）…" aria-label="搜索" autocomplete="off">
+            <button class="dial-x" id="clearSearch" type="button" aria-label="清空" hidden>×</button>
+          </label>
+          <div class="switch" role="group" aria-label="视图">
+            <button type="button" data-view="grid" class="on" aria-pressed="true">▮ 阵列</button>
+            <button type="button" data-view="list" aria-pressed="false">≡ 谱线</button>
+          </div>
         </div>
-        <label class="search"><span aria-hidden="true"></span><input type="search" id="search" placeholder="搜索学校、项目或关键词" aria-label="搜索学校、项目或关键词"></label>
+        <div class="console-row sub">
+          <div class="fgroup"><span class="flabel mono">BAND</span><div class="chips" id="catChips"></div></div>
+          <div class="fgroup"><span class="flabel mono">SOURCE</span><div class="chips" id="platChips"></div></div>
+        </div>
+        <div class="console-row status">
+          <p id="status" role="status"></p>
+          <div class="status-tools">
+            <button class="mini" id="favBtn" type="button" aria-pressed="false">★ 锁定 <b id="favCount">0</b></button>
+            <label class="mini sel"><span class="mono">ORDER</span><select id="sort" aria-label="排序">
+              <option value="default">收录</option><option value="count">密度</option><option value="school">校名</option>
+            </select></label>
+            <button class="mini" id="exportBtn" type="button">导出 JSON</button>
+          </div>
+        </div>
       </div>
-      <div class="filters" role="group" aria-label="资源分类">
-        <button data-filter="all" aria-pressed="true">全部<span class="n"></span></button>
-        <button data-filter="2026" aria-pressed="false">2026 工程<span class="n"></span></button>
-        <button data-filter="2027" aria-pressed="false">2027 工程<span class="n"></span></button>
-        <button data-filter="docs" aria-pressed="false">学习文档<span class="n"></span></button>
+
+      <div id="results" class="results grid-view"></div>
+      <div class="silence" id="silence" hidden>
+        <p class="mono">NO CARRIER</p>
+        <h3>未捕捉到匹配信号</h3>
+        <span>放宽频段或清除筛选后再试。</span>
+        <button class="btn lit" id="resetBtn" type="button">重置</button>
       </div>
-      <p id="status" role="status"></p>
-      <div id="results"></div>
-      <noscript>请启用 JavaScript 以浏览资源目录。</noscript>
+      <noscript>请启用 JavaScript。</noscript>
+    </section>
+
+    <!-- ══ 03 示波器 ══ -->
+    <section class="zone" id="scope">
+      <header class="zone-head">
+        <span class="zone-no mono">03</span>
+        <h2>示波器</h2>
+        <span class="zone-meta mono">TELEMETRY · LIVE</span>
+      </header>
+      <div class="scopes">
+        <div class="scope-panel wide">
+          <div class="sp-head mono">SCHOOL WAVEFORM · TOP 12</div>
+          <div class="wave" id="wave"></div>
+        </div>
+        <div class="scope-panel">
+          <div class="sp-head mono">SOURCE POLARITY</div>
+          <div class="polar" id="polar"><canvas id="polarCanvas" width="260" height="260" aria-hidden="true"></canvas><div class="polar-c mono"><b id="polarTotal">0</b><span>TOTAL</span></div></div>
+          <ul class="polar-legend" id="polarLegend"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 04 信道 ══ -->
+    <section class="zone" id="channel">
+      <header class="zone-head">
+        <span class="zone-no mono">04</span>
+        <h2>信道</h2>
+        <span class="zone-meta mono">UPLINK</span>
+      </header>
+      <div class="channel">
+        <div class="channel-main">
+          <p class="ch-big">有新的信号源？<br><span>接入信道。</span></p>
+          <p class="ch-p">本站为个人整理的非官方目录，学校按收录时间排序。欢迎补充仓库、订正链接或新增资料。</p>
+          <div class="ch-btns">
+            <button class="btn lit" id="copyQq" type="button">复制 QQ · 2478920603</button>
+            <a class="btn" href="https://github.com/uwvwko-zzz/robocon-opensource" target="_blank" rel="noopener">前往仓库 <i>↗</i></a>
+          </div>
+        </div>
+        <dl class="spec mono" id="spec"></dl>
+      </div>
+      <footer class="foot mono">SIGNAL STATION · ROBOCON OPEN SOURCE · UNOFFICIAL · VANILLA JS</footer>
     </section>
   </main>
 
-  <footer id="contact"><div class="wrap footer">
-    <div><strong>补充资源</strong><p>学校按收录时间排序，有遗漏欢迎联系补充。</p></div>
-    <div class="footer-action">
-      <button id="copy" type="button">复制 QQ · 2478920603</button>
-      <span id="copy-status" role="status"></span>
-    </div>
-  </div></footer>
-  <button class="top-btn" id="top-btn" type="button" title="回到顶部" aria-label="回到顶部" hidden>↑</button>
+  <!-- 信号详情 -->
+  <div class="veil" id="veil" hidden></div>
+  <aside class="panel" id="panel" aria-hidden="true" aria-labelledby="pTitle">
+    <div class="panel-bar mono"><span id="pTag">SIGNAL</span><button id="pClose" type="button">ESC ×</button></div>
+    <div class="panel-head"><h2 id="pTitle"></h2><p id="pSub" class="mono"></p></div>
+    <div class="panel-body" id="pBody"></div>
+  </aside>
+
+  <!-- 命令面板 -->
+  <div class="veil" id="cmdVeil" hidden></div>
+  <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="命令面板" hidden>
+    <div class="cmd-in"><span class="mono">›</span><input id="cmdInput" type="text" placeholder="搜索信号 / 指令：规则、示波器、亮度、随机、导出…" autocomplete="off" spellcheck="false"><kbd>ESC</kbd></div>
+    <div class="cmd-list" id="cmdList" role="listbox"></div>
+    <div class="cmd-foot mono"><span>↑↓ 选择</span><span>↵ 执行</span><span>ESC 关闭</span></div>
+  </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app-glm.js"></script>
+  <script src="../switcher.js" defer></script>
 </body>
 </html>
